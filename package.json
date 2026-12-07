@@ -1,0 +1,47 @@
+{
+  "name": "rockstar-re-patch",
+  "version": "1.0.0",
+  "description": "Windows patch installer for GTA V Legacy and Red Dead Redemption 2",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "portable": "electron-builder --win portable --x64",
+    "setup": "electron-builder --win nsis --x64"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@zip.js/zip.js": "^2.25.1"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.rockstarpatch.installer",
+    "productName": "Rockstar Re-Patch",
+    "files": [
+      "*.js",
+      "index.html",
+      "style.css",
+      "package.json",
+      "assets/*.png"
+    ],
+    "win": {
+      "icon": "assets/repatch.ico",
+      "signExecutable": false
+    },
+    "portable": {
+      "artifactName": "Rockstar-Re-Patch.exe",
+      "unpackDirName": true
+    },
+    "nsis": {
+      "artifactName": "Rockstar-Re-Patch-Setup.exe",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "compression": "store"
+  }
+}

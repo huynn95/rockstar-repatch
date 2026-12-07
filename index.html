@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+  <title>Rockstar Re-Patch</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+  <div class="scene" aria-hidden="true"></div>
+  <header class="titlebar">
+    <div class="titlebar-brand">
+      <img src="assets/repatch.png" alt="" width="22" height="22">
+      <span>Rockstar Re-Patch</span>
+    </div>
+    <div class="window-controls" role="group" aria-label="Điều khiển cửa sổ">
+      <button type="button" data-window-action="minimize" aria-label="Thu nhỏ" title="Thu nhỏ"><span aria-hidden="true"></span></button>
+      <button type="button" data-window-action="toggle-maximize" aria-label="Phóng to" title="Phóng to"><span aria-hidden="true"></span></button>
+      <button type="button" data-window-action="close" aria-label="Đóng" title="Đóng"><span aria-hidden="true"></span></button>
+    </div>
+  </header>
+  <main>
+    <header class="masthead">
+      <h1>Rockstar <span>Re-Patch</span></h1>
+    </header>
+    <form class="workspace">
+      <fieldset>
+        <legend>Chọn game</legend>
+        <div class="games">
+          <label class="game-card enhanced">
+            <input type="radio" name="game" value="gtavEnhanced" checked>
+            <span><strong>Grand Theft Auto V</strong><small>Enhanced</small></span>
+          </label>
+          <label class="game-card gta">
+            <input type="radio" name="game" value="gtav">
+            <span><strong>Grand Theft Auto V</strong><small>Legacy</small></span>
+          </label>
+          <label class="game-card rdr">
+            <input type="radio" name="game" value="rdr2">
+            <span><strong>Red Dead Redemption 2</strong></span>
+          </label>
+        </div>
+      </fieldset>
+      <section class="setup" aria-labelledby="selected-title">
+        <h2 id="selected-title">Grand Theft Auto V Enhanced</h2>
+        <label for="folder">Thư mục game</label>
+        <div class="folder-row">
+          <input id="folder" placeholder="Chưa chọn thư mục" readonly>
+          <button id="choose" type="button">Chọn thư mục</button>
+        </div>
+        <output id="status" role="status">Đang tìm game trong Steam…</output>
+        <progress id="extract-progress" max="100" aria-label="Tiến độ giải nén ZIP" hidden></progress>
+        <div class="actions">
+          <button id="install" type="submit" disabled>Cài patch</button>
+          <button id="shortcut" type="button" disabled>Tạo shortcut Desktop</button>
+        </div>
+        <output id="tools-status" role="status"></output>
+      </section>
+    </form>
+  </main>
+</body>
+</html>
